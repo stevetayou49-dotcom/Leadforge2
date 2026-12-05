@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact – Berlin Home Cleaning</title>
+<meta name="description" content="Demandez un rendez-vous : par WhatsApp, téléphone ou formulaire de contact. Nettoyage pour particuliers dans tout Berlin." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="js/fold-text.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">Berlin Home Cleaning</a>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html" class="">Accueil</a>
+      <a href="services.html" class="">Services</a>
+      <a href="tarifs.html" class="">Tarifs</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <a class="btn btn-accent header-cta" href="contact.html">Demander un rendez-vous</a>
+    <button class="nav-toggle" onclick="document.getElementById('site-nav').classList.toggle('open')" aria-label="Menu">☰</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="kicker">Contact</span>
+    <h1>Demandez votre rendez-vous !</h1>
+    <p>Nous nous réjouissons de votre demande. Choisissez le moyen qui vous convient le mieux.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap two-col top">
+    <div>
+      <span class="eyebrow">Demande de réservation</span>
+      <h2>Écrivez-nous</h2>
+      <form class="contact-form" id="kontaktform">
+        <label>Nom<input type="text" name="name" required autocomplete="name" /></label>
+        <label>Téléphone<input type="tel" name="tel" autocomplete="tel" /></label>
+        <label>E-mail<input type="email" name="email" required autocomplete="email" /></label>
+        <label>Type de nettoyage
+          <select name="art">
+            <option>Ménage régulier (dès 24 €/h)</option>
+            <option>Ménage ponctuel (dès 26 €/h)</option>
+            <option>Grand nettoyage (dès 30 €/h)</option>
+          </select>
+        </label>
+        <label>Quartier / code postal à Berlin<input type="text" name="plz" /></label>
+        <label>Durée souhaitée
+          <select name="dauer">
+            <option>2 heures (réservation minimale)</option><option>3 heures</option><option>4 heures</option><option>Plus / je ne sais pas encore</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="4" placeholder="Surface du logement, date souhaitée, particularités …"></textarea></label>
+        <label class="check"><input type="checkbox" required /> J’ai lu la <a href="confidentialite.html">politique de confidentialité</a>.</label>
+        <button class="btn btn-accent" type="submit">Envoyer la demande par e-mail</button>
+        <p class="muted-note">Votre application de messagerie s’ouvrira avec la demande préremplie.</p>
+      </form>
+    </div>
+    <div>
+      <div class="info-box">
+        <h3>Nous joindre directement</h3>
+        <p><a class="contact-link" href="https://wa.me/490000000000">WhatsApp : +49 000 0000000</a></p>
+        <p><a class="contact-link" href="tel:+490000000000">Téléphone : +49 000 0000000</a></p>
+        <p><a class="contact-link" href="mailto:kontakt@berlin-home-cleaning.de">kontakt@berlin-home-cleaning.de</a></p>
+      </div>
+      <div class="info-box">
+        <h3>Zone d’intervention</h3>
+        <p>Tout Berlin – domiciles de particuliers.</p>
+        <p class="muted-note">Réservation minimale 2 heures · produits fournis par le client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.getElementById('kontaktform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=new FormData(this);
+  var body=['Nom : '+f.get('name'),'Téléphone : '+f.get('tel'),'E-mail : '+f.get('email'),'Type : '+f.get('art'),'Quartier/CP : '+f.get('plz'),'Durée : '+f.get('dauer'),'','Message :',f.get('message')].join('\n');
+  location.href='mailto:kontakt@berlin-home-cleaning.de?subject='+encodeURIComponent('Demande de rendez-vous ménage')+'&body='+encodeURIComponent(body);
+});
+</script>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong>Berlin Home Cleaning</strong>
+      <p>Nettoyage pour particuliers<br/>dans tout Berlin</p>
+    </div>
+    <div>
+      <p><a href="tel:+490000000000">+49 000 0000000</a><br/>
+      <a href="mailto:kontakt@berlin-home-cleaning.de">kontakt@berlin-home-cleaning.de</a><br/>
+      <a href="https://wa.me/490000000000">Écrire sur WhatsApp</a></p>
+    </div>
+    <div class="footer-copy">© 2026 Berlin Home Cleaning · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/490000000000" aria-label="WhatsApp">WhatsApp</a>
+</body>
+</html>
